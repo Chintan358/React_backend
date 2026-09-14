@@ -23,7 +23,9 @@ const app = express();
 
 // Sets various HTTP headers to help protect the app (XSS, clickjacking, etc.)
 // app.use(helmet());
+app.set("trust proxy", 1);
 
+app.use(express.json());
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: "cross-origin" }
@@ -42,7 +44,7 @@ app.use(
 const limiter = rateLimit({
   windowMs: (Number(process.env.RATE_LIMIT_WINDOW_MIN) || 15) * 60 * 1000,
   max: Number(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
-  standardHeaders: true,
+  standardHeaders: "draft-8",
   legacyHeaders: false,
   message: {
     success: false,
