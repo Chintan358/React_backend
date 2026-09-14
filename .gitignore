@@ -1,0 +1,11 @@
+node_modules/
+uploads/products/*
+!uploads/products/.gitkeep
+uploads/categories/*
+!uploads/categories/.gitkeep
+uploads/users/*
+!uploads/users/.gitkeep
+*.log
+.DS_Store
+npm-debug.log*
+coverage/
