@@ -44,7 +44,7 @@ app.use(
 const limiter = rateLimit({
   windowMs: (Number(process.env.RATE_LIMIT_WINDOW_MIN) || 15) * 60 * 1000,
   max: Number(process.env.RATE_LIMIT_MAX_REQUESTS) || 100,
-  standardHeaders: "draft-8",
+  standardHeaders: true,
   legacyHeaders: false,
   message: {
     success: false,
